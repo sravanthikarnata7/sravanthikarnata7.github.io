@@ -27,6 +27,7 @@ section.block{padding:3rem 0;border-top:1px solid var(--rule)}
 .services li{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:1.5rem;padding:1.1rem .75rem;margin:0 -.75rem;border-bottom:1px solid var(--rule)}
 .services li:first-child{border-top:1px solid var(--ink)}
 .services h3 a{color:var(--depth);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.services h3 a::after{content:"";position:absolute;inset:0}.services li:hover{background:var(--shoal)}.services li:hover h3 a{color:var(--ink);text-decoration-thickness:2px}.services h3 a:focus-visible{outline:2px solid var(--depth);outline-offset:3px}.services .go{display:block;margin-top:.4rem;font-family:"Instrument Sans",system-ui,sans-serif;font-size:.85rem;font-weight:500;color:var(--depth)}
+.services .price{margin:.35rem 0 0;font-weight:600;color:var(--ink);font-size:.95rem}.price.big{margin:1rem 0 0;font-weight:600;color:var(--ink);font-size:1.1rem}
 .services .q{margin:0}.services .r{margin:0;color:var(--muted);font-size:.95rem}
 .standards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem 2.5rem}
 .standards div{border-left:3px solid var(--contour);padding-left:1rem}.standards p{margin:.35rem 0 0}
