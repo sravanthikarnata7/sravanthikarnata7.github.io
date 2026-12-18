@@ -29,4 +29,5 @@ Boundaries: Survey of India. Samples use open data: Landsat and Sentinel (USGS, 
 
 ## Orders
 
-Orders go through Fiverr: https://www.fiverr.com/sravanthi9910
+- Fiverr: https://www.fiverr.com/sravanthi9910
+- Email: sravs991005@gmail.com
