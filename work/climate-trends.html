@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate trend analysis: Sravanthi Karnata</title><meta name="description" content="GIS, remote sensing and research analysis samples by Sravanthi Karnata.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Sravanthi Karnata</a>
+<nav aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#tools">Software</a><a href="../index.html#standards">How I work</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html#services">All services</a></p>
+<div class="page-head"><h1>Climate trend analysis</h1><p>Thirty years of daily climate data, tested for trends and change points the way a thesis committee or reviewer expects.</p></div>
+<dl class="facts"><div><dt>Area</dt><dd>Puducherry district (area mean)</dd></div><div><dt>Period</dt><dd>1994 to 2024, daily</dd></div><div><dt>Data</dt><dd>ERA5-Land, CHIRPS</dd></div></dl>
+<div class="cols"><div><h2>Method</h2><ol><li>Daily ERA5-Land temperature and humidity and CHIRPS rainfall averaged over the district.</li><li>Annual and seasonal indices (minimum and maximum temperature, monsoon rainfall).</li><li>Modified Mann-Kendall test (Hamed and Rao) for autocorrelated series, Sen&#x27;s slope with confidence intervals, Pettitt change-point test.</li></ol></div>
+<div><h2>Results</h2><ul><li>Night-time minimum temperature rose by 0.13 °C per decade (p = 0.001), with a change point around 2012.</li><li>Daytime maximum temperature shows no trend.</li><li>South-west monsoon rainfall rose by 48 mm per decade (p = 0.04); annual rainfall has no significant trend.</li><li>On 30 November 2024 (Cyclone Fengal) the gridded products gave 165 mm (ERA5-Land) and 40 to 46 mm (CHIRPS), far below the station record of 46 to 48 cm.</li></ul></div></div>
+<div class="figs"><figure class="chart"><img src="../img/03_temperature_trends.webp" alt="Annual temperature indices with Sen&#x27;s slope." loading="lazy"><figcaption>Annual temperature indices with Sen&#x27;s slope.</figcaption></figure>
+<figure class="chart"><img src="../img/03_rainfall_annual.webp" alt="Annual and seasonal rainfall." loading="lazy"><figcaption>Annual and seasonal rainfall.</figcaption></figure>
+<figure class="chart"><img src="../img/03_fengal_rainfall.webp" alt="Daily rainfall around Cyclone Fengal in two gridded products." loading="lazy"><figcaption>Daily rainfall around Cyclone Fengal in two gridded products.</figcaption></figure></div>
+<div class="cols"><div><h2>What you receive</h2><ul><li>Trend table with test statistics, p-values and slopes</li><li>Charts</li><li>Python scripts</li></ul></div>
+<div><h2>Limits</h2><ul><li>Gridded products smooth extremes: single-day cyclone rainfall is badly underestimated.</li><li>Area means hide differences within the district.</li></ul><h2 style="margin-top:2rem">Scripts delivered with an order</h2><ul><li><code>03_climate_trends.py</code>: Indices and trend tests</li></ul></div></div>
+<section class="excerpt"><h2>Code excerpt</h2><p>Pettitt change-point test, then Mann-Kendall (Hamed-Rao) and Sen&#x27;s slope for each variable, from <code>03_climate_trends.py</code>. The full scripts come with every order.</p><pre><code>def pettitt(x):
+    x = np.asarray(x); n = len(x)
+    U = np.array([np.sign(x[t + 1:, None] - x[None, :t + 1]).sum() for t in range(n - 1)])
+    k = np.argmax(np.abs(U)); K = np.abs(U[k])
+    p = min(1.0, 2 * np.exp(-6 * K ** 2 / (n ** 3 + n ** 2)))
+    return k, p
+...
+for col, (lab, unit) in LABEL.items():
+    x = A[col].values.astype(float)
+    r = mk.hamed_rao_modification_test(x)
+    s, icpt, lo, hi = theilslopes(x, years, 0.95)
+    k, pp = pettitt(x)
+    rows.append({&quot;variable&quot;: lab, &quot;unit&quot;: unit, &quot;mean_1994_2024&quot;: round(x.mean(), 2),
+                 &quot;sen_slope_per_decade&quot;: round(10 * s, 3),
+                 &quot;ci95_low_per_decade&quot;: round(10 * lo, 3), &quot;ci95_high_per_decade&quot;: round(10 * hi, 3),
+                 &quot;mk_p_value&quot;: round(r.p, 4), &quot;trend&quot;: r.trend if r.p &lt; 0.05 else &quot;no significant trend&quot;,
+                 &quot;pettitt_change_year&quot;: int(years[k] + 1) if pp &lt; 0.05 else None,
+                 &quot;pettitt_p&quot;: round(pp, 4)})
+T = pd.DataFrame(rows); T.to_csv(TAB / &quot;03_climate_trends.csv&quot;, index=False)</code></pre></section>
+<section class="block" id="contact"><div class="contact"><h2>Order or ask a question</h2>
+<p>Orders and payments go through Fiverr, so both sides are protected. Send the study area, the dates and what the result is for, and I will say what is possible and what it costs before you order. If you prefer to work directly, you can also email me. For direct orders I ask for half the price before I start and the rest before I send the final files.</p><p class="mail">sravs991005@gmail.com</p><a class="btn" href="https://www.fiverr.com/sravanthi9910">Order on Fiverr</a><a class="btn alt" href="mailto:sravs991005@gmail.com?subject=Project%20enquiry">Email me</a></div></section></main><footer><div class="wrap"><p>Boundaries: Survey of India. Samples use open data: Landsat and Sentinel (USGS, ESA Copernicus), Copernicus DEM, ERA5-Land, CHIRPS, JRC Global Surface Water, WorldPop, OpenStreetMap contributors (ODbL) and the Census of India 2011.</p><p>All maps and charts are samples made for Puducherry district to show the methods. © Sravanthi Karnata.</p></div></footer></body></html>

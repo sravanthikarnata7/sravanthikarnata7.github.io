@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land use and land cover change: Sravanthi Karnata</title><meta name="description" content="GIS, remote sensing and research analysis samples by Sravanthi Karnata.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Sravanthi Karnata</a>
+<nav aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#tools">Software</a><a href="../index.html#standards">How I work</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html#services">All services</a></p>
+<div class="page-head"><h1>Land use and land cover change</h1><p>Puducherry town has spread into the villages around it. The question is how much land changed use between 2004 and 2024, which classes it came from, and how far the maps can be trusted.</p><p class="more"><a class="btn" href="https://www.fiverr.com/s/9dNBl60">Order this on Fiverr</a></p></div>
+<dl class="facts"><div><dt>Area</dt><dd>Puducherry district (4 taluks, 297 km²)</dd></div><div><dt>Period</dt><dd>2004 and 2024</dd></div><div><dt>Data</dt><dd>Landsat 5 and Landsat 8/9 Collection 2</dd></div></dl>
+<div class="cols"><div><h2>Method</h2><ol><li>Cloud-free dry-season composites (January to April) from Landsat surface reflectance, with seasonal NDVI percentiles to separate crops from trees.</li><li>Training points drawn on each year&#x27;s imagery separately, checked against Google Earth history; 30 % held back for testing.</li><li>Random Forest classification (300 trees) in Google Earth Engine, then a 3 × 3 majority filter.</li><li>Accuracy measured on the held-back points of the final map: confusion matrix, overall accuracy and kappa.</li><li>Change matrix, growth zones and patch metrics computed in Python.</li></ol></div>
+<div><h2>Results</h2><ul><li>Overall accuracy 87.2 % (kappa 0.85) for 2004 and 84.6 % (kappa 0.81) for 2024, on 145 and 175 held-back points.</li><li>Built-up land grew from 54.4 to 89.1 km², a rise of 64 %, mostly west of the old town and along the main roads.</li><li>The largest built-up patch grew from 6.7 % to 11.3 % of the district while the number of patches stayed about the same: the town is merging with nearby villages.</li></ul></div></div>
+<div class="figs"><figure class="chart"><img src="../img/01_lulc_maps_2004_2024.webp" alt="Land use and land cover, 2004 and 2024 (Random Forest, 30 m)." loading="lazy"><figcaption>Land use and land cover, 2004 and 2024 (Random Forest, 30 m).</figcaption></figure>
+<figure class="chart"><img src="../img/01_lulc_urban_growth.webp" alt="Where built-up land was added between 2004 and 2024." loading="lazy"><figcaption>Where built-up land was added between 2004 and 2024.</figcaption></figure>
+<figure class="chart"><img src="../img/01_lulc_area_change.webp" alt="Area of each class in both years." loading="lazy"><figcaption>Area of each class in both years.</figcaption></figure></div>
+<div class="cols"><div><h2>What you receive</h2><ul><li>Classified GeoTIFFs for each year and a change map</li><li>Area and change tables (CSV or Excel)</li><li>Accuracy report with the confusion matrix</li><li>Maps at print resolution</li><li>The Earth Engine and Python scripts</li></ul></div>
+<div><h2>Limits</h2><ul><li>Cropland and tree cover are the least reliable pair at 30 m with one dry season, so part of the crop-to-tree shift is classification error.</li><li>A change map carries the errors of both maps.</li></ul><h2 style="margin-top:2rem">Scripts delivered with an order</h2><ul><li><code>01_lulc_classify.js</code>: Earth Engine classification</li><li><code>01_lulc_figures_metrics.py</code>: Change tables, metrics and maps</li></ul></div></div>
+<section class="excerpt"><h2>Code excerpt</h2><p>Random Forest classification and accuracy assessment in Earth Engine, from <code>01_lulc_classify.js</code>. The full scripts come with every order.</p><pre><code>  // ---------------- RANDOM FOREST ----------------
+  var rf = ee.Classifier.smileRandomForest({numberOfTrees: 300, seed: 42})
+    .train({features: trainSamples, classProperty: &#x27;lc&#x27;, inputProperties: BANDS});
+  // Raw Random Forest result, then a 3 x 3 majority filter to remove single-pixel
+  // speckle (minimum mapping unit about 0.3 ha). Accuracy is measured on this final map.
+  var classifiedRaw = stack.classify(rf).rename(&#x27;lc&#x27;).toByte();
+  var classified = classifiedRaw.reproject({crs: CRS, scale: 30})
+    .focalMode({radius: 1, kernelType: &#x27;square&#x27;, units: &#x27;pixels&#x27;})
+    .rename(&#x27;lc&#x27;).toByte().clip(aoi);
+
+  // ---------------- ACCURACY ----------------
+  var tested = classified.rename(&#x27;classification&#x27;).sampleRegions({
+    collection: testSet, properties: [&#x27;lc&#x27;], scale: 30, tileScale: 4
+  });
+  var cm = tested.errorMatrix(&#x27;lc&#x27;, &#x27;classification&#x27;, ee.List.sequence(0, 5));
+  print(&#x27;Training / test points:&#x27;, trainSamples.size(), testSamples.size());
+  print(&#x27;Confusion matrix (rows = reference, columns = mapped):&#x27;, cm);
+  print(&#x27;Overall accuracy:&#x27;, cm.accuracy());
+  print(&#x27;Kappa:&#x27;, cm.kappa());</code></pre></section>
+<section class="block" id="contact"><div class="contact"><h2>Order or ask a question</h2>
+<p>Orders and payments go through Fiverr, so both sides are protected. Send the study area, the dates and what the result is for, and I will say what is possible and what it costs before you order. If you prefer to work directly, you can also email me. For direct orders I ask for half the price before I start and the rest before I send the final files.</p><p class="mail">sravs991005@gmail.com</p><a class="btn" href="https://www.fiverr.com/sravanthi9910">Order on Fiverr</a><a class="btn alt" href="mailto:sravs991005@gmail.com?subject=Project%20enquiry">Email me</a></div></section></main><footer><div class="wrap"><p>Boundaries: Survey of India. Samples use open data: Landsat and Sentinel (USGS, ESA Copernicus), Copernicus DEM, ERA5-Land, CHIRPS, JRC Global Surface Water, WorldPop, OpenStreetMap contributors (ODbL) and the Census of India 2011.</p><p>All maps and charts are samples made for Puducherry district to show the methods. © Sravanthi Karnata.</p></div></footer></body></html>

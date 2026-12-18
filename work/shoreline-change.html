@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoreline change analysis: Sravanthi Karnata</title><meta name="description" content="GIS, remote sensing and research analysis samples by Sravanthi Karnata.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Sravanthi Karnata</a>
+<nav aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#tools">Software</a><a href="../index.html#standards">How I work</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html#services">All services</a></p>
+<div class="page-head"><h1>Shoreline change analysis</h1><p>Erosion rates along the coast, measured the way the USGS Digital Shoreline Analysis System does, but fully scripted so it can be rerun.</p></div>
+<dl class="facts"><div><dt>Area</dt><dd>34.9 km of coast</dd></div><div><dt>Period</dt><dd>2004 to 2024 (19 years)</dd></div><div><dt>Data</dt><dd>Landsat, Sentinel-2, EOT20 tide model</dd></div></dl>
+<div class="cols"><div><h2>Method</h2><ol><li>Annual dry-season shorelines from Landsat MNDWI, threshold set per year by Otsu&#x27;s method.</li><li>699 transects every 50 m; net movement, end-point rate and linear regression rate with confidence intervals.</li><li>River mouths and unstable transects removed; tide correction with the EOT20 model.</li><li>Rates checked against Sentinel-2 (10 m) for 2018 to 2024.</li></ol></div>
+<div><h2>Results</h2><ul><li>Bahour coast eroding on 72 % of transects (median −0.31 m per year); Kalapet accreting (+0.56 m per year).</li><li>Strongest erosion about −4.6 m per year on the Tamil Nadu stretch between Kalapet and the town.</li><li>Landsat and Sentinel-2 rates agree (r = 0.87 after tide correction).</li></ul></div></div>
+<div class="figs"><figure class="chart"><img src="../img/05_shoreline_change_map.webp" alt="Linear regression rate on each transect, 2004 to 2024." loading="lazy"><figcaption>Linear regression rate on each transect, 2004 to 2024.</figcaption></figure>
+<figure class="chart"><img src="../img/05_shoreline_timeseries.webp" alt="Shoreline position through time on selected transects." loading="lazy"><figcaption>Shoreline position through time on selected transects.</figcaption></figure></div>
+<div class="cols"><div><h2>What you receive</h2><ul><li>Annual shorelines (shapefile)</li><li>Transects with NSM, EPR, LRR and confidence intervals</li><li>Maps and charts</li><li>Python scripts</li></ul></div>
+<div><h2>Limits</h2><ul><li>30 m pixels: single-year positions carry several metres of noise.</li><li>Beach slope assumed for the tide correction; no wave run-up correction.</li></ul><h2 style="margin-top:2rem">Scripts delivered with an order</h2><ul><li><code>05_shoreline_change.py</code>: Shorelines, transects and rates</li></ul></div></div>
+<section class="excerpt"><h2>Code excerpt</h2><p>Linear regression rate (LRR) with 95% confidence interval for each transect, from <code>05_shoreline_change.py</code>. The full scripts come with every order.</p><pre><code>def lrr(years, P, min_n):
+    res = []
+    for i in range(n_tr):
+        ok = ~np.isnan(P[i])
+        if ok.sum() &lt; min_n:
+            res.append((np.nan, np.nan, np.nan, ok.sum())); continue
+        r = stats.linregress(np.array(years)[ok], P[i, ok])
+        ci = stats.t.ppf(0.975, ok.sum() - 2) * r.stderr
+        res.append((r.slope, ci, r.rvalue ** 2, ok.sum()))
+    return np.array(res)
+LR = lrr(Ly, PL, 12)
+SR = lrr(Sy, PS, 5)
+yi = {y: k for k, y in enumerate(Ly)}
+nsm = PL[:, yi[2024]] - PL[:, yi[2004]]</code></pre></section>
+<section class="block" id="contact"><div class="contact"><h2>Order or ask a question</h2>
+<p>Orders and payments go through Fiverr, so both sides are protected. Send the study area, the dates and what the result is for, and I will say what is possible and what it costs before you order. If you prefer to work directly, you can also email me. For direct orders I ask for half the price before I start and the rest before I send the final files.</p><p class="mail">sravs991005@gmail.com</p><a class="btn" href="https://www.fiverr.com/sravanthi9910">Order on Fiverr</a><a class="btn alt" href="mailto:sravs991005@gmail.com?subject=Project%20enquiry">Email me</a></div></section></main><footer><div class="wrap"><p>Boundaries: Survey of India. Samples use open data: Landsat and Sentinel (USGS, ESA Copernicus), Copernicus DEM, ERA5-Land, CHIRPS, JRC Global Surface Water, WorldPop, OpenStreetMap contributors (ODbL) and the Census of India 2011.</p><p>All maps and charts are samples made for Puducherry district to show the methods. © Sravanthi Karnata.</p></div></footer></body></html>

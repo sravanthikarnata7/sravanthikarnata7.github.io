@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map digitization: Sravanthi Karnata</title><meta name="description" content="GIS, remote sensing and research analysis samples by Sravanthi Karnata.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Sravanthi Karnata</a>
+<nav aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#tools">Software</a><a href="../index.html#standards">How I work</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html#services">All services</a></p>
+<div class="page-head"><h1>Map digitization</h1><p>Many local maps exist only on paper or as scans. This sample turns a scanned municipal ward map into a GIS layer ready for analysis.</p></div>
+<dl class="facts"><div><dt>Area</dt><dd>Puducherry Municipality</dd></div><div><dt>Period</dt><dd>Municipal ward map</dd></div><div><dt>Data</dt><dd>Scanned ward map, Survey of India boundaries</dd></div></dl>
+<div class="cols"><div><h2>Method</h2><ol><li>Georeferencing the scan to ground control points in ArcGIS Pro.</li><li>Digitizing the 42 wards with shared boundaries.</li><li>Topology checks (gaps and overlaps), ward numbers and names added from the legend, reprojection to UTM 44N.</li></ol></div>
+<div><h2>Results</h2><ul><li>42 wards, 19.22 km², no gaps and no overlaps.</li><li>The wards cover 91 to 99 % of the Survey of India urban units they should match.</li></ul></div></div>
+<div class="figs"><figure class="chart"><img src="../img/08_wards_map.webp" alt="The 42 wards of Puducherry Municipality." loading="lazy"><figcaption>The 42 wards of Puducherry Municipality.</figcaption></figure></div>
+<div class="cols"><div><h2>What you receive</h2><ul><li>Georeferenced image</li><li>Shapefile or GeoPackage with attributes</li><li>Topology report</li><li>Map</li></ul></div>
+<div><h2>Limits</h2><ul><li>Accuracy depends on the scan and on the ground control available.</li></ul><h2 style="margin-top:2rem">Scripts delivered with an order</h2><ul><li><code>08_wards_finalize.py</code>: Checks, names and reprojection</li></ul></div></div>
+<section class="excerpt"><h2>Code excerpt</h2><p>Ward number checks, reprojection and the overlap and gap report, from <code>08_wards_finalize.py</code>. The full scripts come with every order.</p><pre><code>missing = sorted(set(range(1, 43)) - set(w.ward.dropna().astype(int)))
+assert w.ward.notna().all() and not missing, f&quot;ward numbers missing or empty: {missing}&quot;
+w[&quot;ward&quot;] = w.ward.astype(int)
+assert sorted(w.ward) == list(range(1, 43)), &quot;ward numbers are not exactly 1-42&quot;
+
+w = w.to_crs(32644)[[&quot;ward&quot;, &quot;geometry&quot;]].sort_values(&quot;ward&quot;).reset_index(drop=True)
+w[&quot;name&quot;] = w.ward.map(NAMES)
+w[&quot;area_km2&quot;] = (w.area / 1e6).round(4)
+w[&quot;geometry&quot;] = w.geometry.make_valid()
+
+# topology report
+ov = sum(w.geometry.iloc[i].intersection(w.geometry.iloc[j]).area
+         for i in range(len(w)) for j in w.sindex.query(w.geometry.iloc[i]) if j &gt; i)
+U = unary_union(list(w.geometry))
+gaps = sum(p.area for poly in getattr(U, &quot;geoms&quot;, [U]) for p in [type(poly)(r) for r in poly.interiors])
+print(f&quot;Wards: {len(w)}, total {w.area_km2.sum():.2f} km2; overlaps {ov:.0f} m2; gaps {gaps:.0f} m2&quot;)</code></pre></section>
+<section class="block" id="contact"><div class="contact"><h2>Order or ask a question</h2>
+<p>Orders and payments go through Fiverr, so both sides are protected. Send the study area, the dates and what the result is for, and I will say what is possible and what it costs before you order. If you prefer to work directly, you can also email me. For direct orders I ask for half the price before I start and the rest before I send the final files.</p><p class="mail">sravs991005@gmail.com</p><a class="btn" href="https://www.fiverr.com/sravanthi9910">Order on Fiverr</a><a class="btn alt" href="mailto:sravs991005@gmail.com?subject=Project%20enquiry">Email me</a></div></section></main><footer><div class="wrap"><p>Boundaries: Survey of India. Samples use open data: Landsat and Sentinel (USGS, ESA Copernicus), Copernicus DEM, ERA5-Land, CHIRPS, JRC Global Surface Water, WorldPop, OpenStreetMap contributors (ODbL) and the Census of India 2011.</p><p>All maps and charts are samples made for Puducherry district to show the methods. © Sravanthi Karnata.</p></div></footer></body></html>

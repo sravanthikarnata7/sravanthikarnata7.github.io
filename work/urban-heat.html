@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land surface temperature and urban heat: Sravanthi Karnata</title><meta name="description" content="GIS, remote sensing and research analysis samples by Sravanthi Karnata.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Sravanthi Karnata</a>
+<nav aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#tools">Software</a><a href="../index.html#standards">How I work</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html#services">All services</a></p>
+<div class="page-head"><h1>Land surface temperature and urban heat</h1><p>Surface heat matters for health and planning. This sample asks how strong the surface heat island is, where the hotspots lie, and whether they moved as the town grew.</p></div>
+<dl class="facts"><div><dt>Area</dt><dd>Puducherry district</dd></div><div><dt>Period</dt><dd>March to April, 2004 and 2024</dd></div><div><dt>Data</dt><dd>Landsat 5 and Landsat 8/9 thermal bands</dd></div></dl>
+<div class="cols"><div><h2>Method</h2><ol><li>Land surface temperature from Landsat Collection 2 surface temperature, screened for outliers.</li><li>Heat-island strength as built-up minus vegetated land; hotspots as pixels above the mean plus one standard deviation.</li><li>Temperature by land cover class and by distance rings from the old town; correlation with NDBI and NDVI.</li><li>Years compared through anomalies, not raw values, because the two sensors differ.</li></ol></div>
+<div><h2>Results</h2><ul><li>The surface heat island was 3.1 °C in 2004 and 2.8 °C in 2024.</li><li>Hotspots covered about 14.5 % of the district in both years, but the share lying on built-up land rose from 18 % to 39 %: heat moved from bare fields into the town.</li><li>In 2024 the warm zone stays 2 to 2.3 °C above the district mean out to 3 km from the old town, against 0.7 to 1.3 °C in 2004.</li></ul></div></div>
+<div class="figs"><figure class="chart"><img src="../img/02_lst_anomaly_maps.webp" alt="Surface temperature anomaly from the district mean, 2004 and 2024." loading="lazy"><figcaption>Surface temperature anomaly from the district mean, 2004 and 2024.</figcaption></figure>
+<figure class="chart"><img src="../img/02_lst_hotspots.webp" alt="Hotspots (above mean + 1 SD) in both years." loading="lazy"><figcaption>Hotspots (above mean + 1 SD) in both years.</figcaption></figure>
+<figure class="chart"><img src="../img/02_lst_distance_profile.webp" alt="Temperature anomaly by distance from the old town." loading="lazy"><figcaption>Temperature anomaly by distance from the old town.</figcaption></figure>
+<figure class="chart"><img src="../img/02_lst_by_class.webp" alt="Surface temperature by land cover class." loading="lazy"><figcaption>Surface temperature by land cover class.</figcaption></figure></div>
+<div class="cols"><div><h2>What you receive</h2><ul><li>LST and anomaly GeoTIFFs</li><li>Heat-island and hotspot statistics</li><li>Maps and charts</li><li>Python scripts</li></ul></div>
+<div><h2>Limits</h2><ul><li>Landsat 5 thermal pixels are 120 m and Landsat 8/9 100 m, so 2004 looks blockier.</li><li>Surface temperature is not air temperature.</li></ul><h2 style="margin-top:2rem">Scripts delivered with an order</h2><ul><li><code>02_lst_uhi.py</code>: LST, heat island and hotspots</li></ul></div></div>
+<section class="excerpt"><h2>Code excerpt</h2><p>Surface heat island intensity, hotspots and LST-NDVI/NDBI correlation for each year, from <code>02_lst_uhi.py</code>. The full scripts come with every order.</p><pre><code>for y in YEARS:
+    lst = B[f&quot;lst_c_{y}&quot;] / 100
+    nobs = B[f&quot;n_obs_{y}&quot;]
+    ok = inside &amp; (nobs &gt; 0) &amp; (lst != 0)
+    n_out = int((ok &amp; ((lst &lt; 15) | (lst &gt; 60))).sum())
+    ok &amp;= (lst &gt;= 15) &amp; (lst &lt;= 60)
+    red, nir, swir1 = (B[f&quot;{b}_{y}&quot;] / 1e4 for b in (&quot;red&quot;, &quot;nir&quot;, &quot;swir1&quot;))
+    with np.errstate(divide=&quot;ignore&quot;, invalid=&quot;ignore&quot;):
+        ndvi = (nir - red) / (nir + red)
+        ndbi = (swir1 - nir) / (swir1 + nir)
+    lc = lulc_on_grid(y)
+    L = np.where(ok, lst, np.nan)
+    mu, sd = np.nanmean(L), np.nanstd(L)
+    urban = ok &amp; (lc == 1)
+    veg = ok &amp; np.isin(lc, [2, 3])
+    suhi = np.nanmean(L[urban]) - np.nanmean(L[veg])
+    hot = ok &amp; (L &gt; mu + sd)
+    valid_land = ok &amp; (lc != 0)
+    r_ndvi = np.corrcoef(L[valid_land], ndvi[valid_land])[0, 1]
+    r_ndbi = np.corrcoef(L[valid_land], ndbi[valid_land])[0, 1]</code></pre></section>
+<section class="block" id="contact"><div class="contact"><h2>Order or ask a question</h2>
+<p>Orders and payments go through Fiverr, so both sides are protected. Send the study area, the dates and what the result is for, and I will say what is possible and what it costs before you order. If you prefer to work directly, you can also email me. For direct orders I ask for half the price before I start and the rest before I send the final files.</p><p class="mail">sravs991005@gmail.com</p><a class="btn" href="https://www.fiverr.com/sravanthi9910">Order on Fiverr</a><a class="btn alt" href="mailto:sravs991005@gmail.com?subject=Project%20enquiry">Email me</a></div></section></main><footer><div class="wrap"><p>Boundaries: Survey of India. Samples use open data: Landsat and Sentinel (USGS, ESA Copernicus), Copernicus DEM, ERA5-Land, CHIRPS, JRC Global Surface Water, WorldPop, OpenStreetMap contributors (ODbL) and the Census of India 2011.</p><p>All maps and charts are samples made for Puducherry district to show the methods. © Sravanthi Karnata.</p></div></footer></body></html>

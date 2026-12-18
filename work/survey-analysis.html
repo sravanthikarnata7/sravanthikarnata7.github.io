@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey cleaning and analysis: Sravanthi Karnata</title><meta name="description" content="GIS, remote sensing and research analysis samples by Sravanthi Karnata.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Sravanthi Karnata</a>
+<nav aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#tools">Software</a><a href="../index.html#standards">How I work</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html#services">All services</a></p>
+<div class="page-head"><h1>Survey cleaning and analysis</h1><p>Household surveys arrive messy: two languages, typed numbers, duplicate submissions. This sample shows the whole path to analysis-ready data and reported results. The data are simulated to demonstrate the workflow; they are not real responses.</p><p class="more"><a class="btn" href="../survey-dashboard/index.html">Open the interactive survey dashboard</a></p></div><p class="notice"><strong>Simulated data.</strong> These results demonstrate the workflow; they are not findings about real households.</p>
+<dl class="facts"><div><dt>Area</dt><dd>Puducherry Municipality, 42 wards</dd></div><div><dt>Period</dt><dd>Simulated survey</dd></div><div><dt>Data</dt><dd>Simulated responses to a 54-item questionnaire</dd></div></dl>
+<div class="cols"><div><h2>Method</h2><ol><li>Questionnaire on flooding, heat, drinking water, service restoration and energy (54 items).</li><li>Cleaning by script with every change logged: duplicates, Tamil and English answers, text durations, impossible values, skip logic.</li><li>Coding to an SPSS file with variable and value labels, plus a codebook.</li><li>Reliability (Cronbach&#x27;s alpha), factor analysis, non-parametric group tests, chi-square, logistic and linear regression.</li><li>APA tables in Word and an interactive dashboard.</li></ol></div>
+<div><h2>Results</h2><ul><li>2,975 logged changes turned 328 raw rows into 320 clean households and 85 variables.</li><li>Scales reliable (alpha 0.74 to 0.81); factor analysis recovers the three scales.</li><li>The cleaned data match the hidden truth on every check.</li></ul></div></div>
+<div class="figs"><figure class="chart"><img src="../img/07_survey_likert_items.webp" alt="Answers to the twelve attitude items (simulated data)." loading="lazy"><figcaption>Answers to the twelve attitude items (simulated data).</figcaption></figure>
+<figure class="chart"><img src="../img/07_survey_restoration_curves.webp" alt="How fast services came back after the cyclone (simulated data)." loading="lazy"><figcaption>How fast services came back after the cyclone (simulated data).</figcaption></figure></div>
+<div class="cols"><div><h2>What you receive</h2><ul><li>Clean CSV and SPSS file with labels</li><li>Codebook and cleaning log</li><li>APA tables in Word</li><li>Interactive dashboard</li><li>Python scripts</li></ul></div>
+<div><h2>Limits</h2><ul><li>The data are simulated: the results show the method, not facts about Puducherry households.</li></ul><h2 style="margin-top:2rem">Scripts delivered with an order</h2><ul><li><code>07b_survey_clean.py</code>: Cleaning and coding</li><li><code>07c_survey_analysis.py</code>: Tests, models and APA tables</li></ul></div></div>
+<section class="excerpt"><h2>Code excerpt</h2><p>Converting text answers to numbers and logging every logic correction, from <code>07b_survey_clean.py</code>. The full scripts come with every order.</p><pre><code>def parse_days(v):
+    k = norm(v)
+    if k == &quot;&quot;: return np.nan, None
+    if k == &quot;not yet&quot;: return np.nan, &quot;not yet restored at interview: set missing, flagged&quot;
+    m = re.match(r&quot;^(\d+)\s*(day|days|week|weeks)?$&quot;, k)
+    if not m: return np.nan, &quot;unreadable duration&quot;
+    n = int(m.group(1)); unit = m.group(2) or &quot;&quot;
+    return (n * 7 if unit.startswith(&quot;week&quot;) else n), (&quot;text duration converted to days&quot; if unit else None)
+...
+# ---------- 3. logic and consistency checks ----------
+m = (out.flood_level != 2) &amp; out.depth_cm.notna()
+for i in np.where(m)[0]: L(rawrow[i], &quot;depth_cm&quot;, out.depth_cm[i], &quot;missing&quot;, &quot;depth given but no water inside (skip logic)&quot;)
+out.loc[m, &quot;depth_cm&quot;] = np.nan
+m = out.evacuated.isna() &amp; (out.flood_level == 0)
+for i in np.where(m)[0]: L(rawrow[i], &quot;evacuated&quot;, &quot;&quot;, 0, &quot;blank evacuation answer for unaffected household set to No&quot;)
+out.loc[m, &quot;evacuated&quot;] = 0
+m = (out.water_interrupted == 1) &amp; out.water_days.notna() &amp; out.rest_water.notna() &amp; (out.water_days != out.rest_water)
+for i in np.where(m)[0]: L(rawrow[i], &quot;rest_water&quot;, out.rest_water[i], out.water_days[i], &quot;disagrees with &#x27;days without municipal water&#x27;: question H3 kept&quot;)
+out.loc[m, &quot;rest_water&quot;] = out.loc[m, &quot;water_days&quot;]
+out[&quot;water_check_flag&quot;] = m.astype(int); labels[&quot;water_check_flag&quot;] = &quot;Water-cut days disagreed between H3 and I2 (corrected)&quot;; vlabels[&quot;water_check_flag&quot;] = {0: &quot;No&quot;, 1: &quot;Yes&quot;}</code></pre></section>
+<section class="block" id="contact"><div class="contact"><h2>Order or ask a question</h2>
+<p>Orders and payments go through Fiverr, so both sides are protected. Send the study area, the dates and what the result is for, and I will say what is possible and what it costs before you order. If you prefer to work directly, you can also email me. For direct orders I ask for half the price before I start and the rest before I send the final files.</p><p class="mail">sravs991005@gmail.com</p><a class="btn" href="https://www.fiverr.com/sravanthi9910">Order on Fiverr</a><a class="btn alt" href="mailto:sravs991005@gmail.com?subject=Project%20enquiry">Email me</a></div></section></main><footer><div class="wrap"><p>Boundaries: Survey of India. Samples use open data: Landsat and Sentinel (USGS, ESA Copernicus), Copernicus DEM, ERA5-Land, CHIRPS, JRC Global Surface Water, WorldPop, OpenStreetMap contributors (ODbL) and the Census of India 2011.</p><p>All maps and charts are samples made for Puducherry district to show the methods. © Sravanthi Karnata.</p></div></footer></body></html>
