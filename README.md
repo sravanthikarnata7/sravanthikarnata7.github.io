@@ -2,7 +2,7 @@
 
 Website: https://sravanthikarnata7.github.io
 
-Worked samples for Puducherry district, India. Each page gives the question, method, results, limits and a short excerpt of the code. Full scripts are delivered with orders.
+Worked samples for Puducherry district, India. Each page gives the question, method, results, limits and a short excerpt of the code. Full scripts are included with standard and research packages.
 
 - [Land use and land cover change](https://sravanthikarnata7.github.io/work/land-use-change.html)
 - [Land surface temperature and urban heat](https://sravanthikarnata7.github.io/work/urban-heat.html)
