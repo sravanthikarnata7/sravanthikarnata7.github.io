@@ -1,4 +1,4 @@
-# Sravanthi Karnata: GIS, remote sensing and research analysis samples
+# Sravanthi Karnata: GIS, remote sensing and data analysis for your research
 
 Website: https://sravanthikarnata7.github.io
 
