@@ -16,9 +16,9 @@
 <figure class="chart"><img src="../img/02_lst_hotspots.webp" alt="Hotspots (above mean + 1 SD) in both years." loading="lazy"><figcaption>Hotspots (above mean + 1 SD) in both years.</figcaption></figure>
 <figure class="chart"><img src="../img/02_lst_distance_profile.webp" alt="Temperature anomaly by distance from the old town." loading="lazy"><figcaption>Temperature anomaly by distance from the old town.</figcaption></figure>
 <figure class="chart"><img src="../img/02_lst_by_class.webp" alt="Surface temperature by land cover class." loading="lazy"><figcaption>Surface temperature by land cover class.</figcaption></figure></div>
-<div class="cols"><div><h2>What you receive</h2><ul><li>LST and anomaly GeoTIFFs</li><li>Heat-island and hotspot statistics</li><li>Maps and charts</li><li>Python scripts</li></ul></div>
-<div><h2>Limits</h2><ul><li>Landsat 5 thermal pixels are 120 m and Landsat 8/9 100 m, so 2004 looks blockier.</li><li>Surface temperature is not air temperature.</li></ul><h2 style="margin-top:2rem">Scripts delivered with an order</h2><ul><li><code>02_lst_uhi.py</code>: LST, heat island and hotspots</li></ul></div></div>
-<section class="excerpt"><h2>Code excerpt</h2><p>Surface heat island intensity, hotspots and LST-NDVI/NDBI correlation for each year, from <code>02_lst_uhi.py</code>. The full scripts come with every order.</p><pre><code>for y in YEARS:
+<div class="cols"><div><h2>What you receive</h2><ul><li>LST and anomaly GeoTIFFs</li><li>Heat-island and hotspot statistics</li><li>Maps and charts</li><li>Python scripts (standard package and up)</li></ul></div>
+<div><h2>Limits</h2><ul><li>Landsat 5 thermal pixels are 120 m and Landsat 8/9 100 m, so 2004 looks blockier.</li><li>Surface temperature is not air temperature.</li></ul><h2 style="margin-top:2rem">Scripts included from the standard package up</h2><ul><li><code>02_lst_uhi.py</code>: LST, heat island and hotspots</li></ul></div></div>
+<section class="excerpt"><h2>Code excerpt</h2><p>Surface heat island intensity, hotspots and LST-NDVI/NDBI correlation for each year, from <code>02_lst_uhi.py</code>. The full scripts are included in standard, premium and research packages, and as an add-on for basic orders.</p><pre><code>for y in YEARS:
     lst = B[f&quot;lst_c_{y}&quot;] / 100
     nobs = B[f&quot;n_obs_{y}&quot;]
     ok = inside &amp; (nobs &gt; 0) &amp; (lst != 0)

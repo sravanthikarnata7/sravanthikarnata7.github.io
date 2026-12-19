@@ -15,9 +15,9 @@
 <div class="figs"><figure class="chart"><img src="../img/03_temperature_trends.webp" alt="Annual temperature indices with Sen&#x27;s slope." loading="lazy"><figcaption>Annual temperature indices with Sen&#x27;s slope.</figcaption></figure>
 <figure class="chart"><img src="../img/03_rainfall_annual.webp" alt="Annual and seasonal rainfall." loading="lazy"><figcaption>Annual and seasonal rainfall.</figcaption></figure>
 <figure class="chart"><img src="../img/03_fengal_rainfall.webp" alt="Daily rainfall around Cyclone Fengal in two gridded products." loading="lazy"><figcaption>Daily rainfall around Cyclone Fengal in two gridded products.</figcaption></figure></div>
-<div class="cols"><div><h2>What you receive</h2><ul><li>Trend table with test statistics, p-values and slopes</li><li>Charts</li><li>Python scripts</li></ul></div>
-<div><h2>Limits</h2><ul><li>Gridded products smooth extremes: single-day cyclone rainfall is badly underestimated.</li><li>Area means hide differences within the district.</li></ul><h2 style="margin-top:2rem">Scripts delivered with an order</h2><ul><li><code>03_climate_trends.py</code>: Indices and trend tests</li></ul></div></div>
-<section class="excerpt"><h2>Code excerpt</h2><p>Pettitt change-point test, then Mann-Kendall (Hamed-Rao) and Sen&#x27;s slope for each variable, from <code>03_climate_trends.py</code>. The full scripts come with every order.</p><pre><code>def pettitt(x):
+<div class="cols"><div><h2>What you receive</h2><ul><li>Trend table with test statistics, p-values and slopes</li><li>Charts</li><li>Python scripts (standard package and up)</li></ul></div>
+<div><h2>Limits</h2><ul><li>Gridded products smooth extremes: single-day cyclone rainfall is badly underestimated.</li><li>Area means hide differences within the district.</li></ul><h2 style="margin-top:2rem">Scripts included from the standard package up</h2><ul><li><code>03_climate_trends.py</code>: Indices and trend tests</li></ul></div></div>
+<section class="excerpt"><h2>Code excerpt</h2><p>Pettitt change-point test, then Mann-Kendall (Hamed-Rao) and Sen&#x27;s slope for each variable, from <code>03_climate_trends.py</code>. The full scripts are included in standard, premium and research packages, and as an add-on for basic orders.</p><pre><code>def pettitt(x):
     x = np.asarray(x); n = len(x)
     U = np.array([np.sign(x[t + 1:, None] - x[None, :t + 1]).sum() for t in range(n - 1)])
     k = np.argmax(np.abs(U)); K = np.abs(U[k])

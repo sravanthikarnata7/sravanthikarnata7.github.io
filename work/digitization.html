@@ -14,8 +14,8 @@
 <div><h2>Results</h2><ul><li>42 wards, 19.22 km², no gaps and no overlaps.</li><li>The wards cover 91 to 99 % of the Survey of India urban units they should match.</li></ul></div></div>
 <div class="figs"><figure class="chart"><img src="../img/08_wards_map.webp" alt="The 42 wards of Puducherry Municipality." loading="lazy"><figcaption>The 42 wards of Puducherry Municipality.</figcaption></figure></div>
 <div class="cols"><div><h2>What you receive</h2><ul><li>Georeferenced image</li><li>Shapefile or GeoPackage with attributes</li><li>Topology report</li><li>Map</li></ul></div>
-<div><h2>Limits</h2><ul><li>Accuracy depends on the scan and on the ground control available.</li></ul><h2 style="margin-top:2rem">Scripts delivered with an order</h2><ul><li><code>08_wards_finalize.py</code>: Checks, names and reprojection</li></ul></div></div>
-<section class="excerpt"><h2>Code excerpt</h2><p>Ward number checks, reprojection and the overlap and gap report, from <code>08_wards_finalize.py</code>. The full scripts come with every order.</p><pre><code>missing = sorted(set(range(1, 43)) - set(w.ward.dropna().astype(int)))
+<div><h2>Limits</h2><ul><li>Accuracy depends on the scan and on the ground control available.</li></ul><h2 style="margin-top:2rem">Scripts included from the standard package up</h2><ul><li><code>08_wards_finalize.py</code>: Checks, names and reprojection</li></ul></div></div>
+<section class="excerpt"><h2>Code excerpt</h2><p>Ward number checks, reprojection and the overlap and gap report, from <code>08_wards_finalize.py</code>. The full scripts are included in standard, premium and research packages, and as an add-on for basic orders.</p><pre><code>missing = sorted(set(range(1, 43)) - set(w.ward.dropna().astype(int)))
 assert w.ward.notna().all() and not missing, f&quot;ward numbers missing or empty: {missing}&quot;
 w[&quot;ward&quot;] = w.ward.astype(int)
 assert sorted(w.ward) == list(range(1, 43)), &quot;ward numbers are not exactly 1-42&quot;
