@@ -1,0 +1,14 @@
+.pf-hero{padding:3.5rem 0 2.5rem}.pf-hero h1{max-width:40rem}.pf-hero .lede{max-width:46rem}
+.pf-links a{margin-right:1.25rem}.pf-title{font-family:Spectral,Georgia,serif;font-size:1.45rem;color:var(--depth);margin:.4rem 0 1.2rem}
+.proj{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.proj li{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,4fr);gap:1.5rem;padding:1.1rem .75rem;margin:0 -.75rem;border-bottom:1px solid var(--rule)}
+.page-head .t{color:var(--muted);font-size:.95rem;margin-top:.6rem}
+.proj li:hover{background:var(--shoal)}.proj h3 a{color:var(--depth);text-decoration:underline;text-underline-offset:.2em}
+.proj h3 a::after{content:"";position:absolute;inset:0}.proj p{margin:0}.proj .t{color:var(--muted);font-size:.92rem}
+.grp{margin:2rem 0 .75rem;font-size:1.15rem;color:var(--depth)}
+.entries{list-style:none;margin:0;padding:0}.entries li{padding:.9rem 0;border-bottom:1px solid var(--rule)}
+.entries .w{font-weight:600;color:var(--ink)}.entries .m{color:var(--muted);font-size:.92rem;margin-top:.2rem}
+.pubs li .ti{font-family:Spectral,Georgia,serif;font-size:1.05rem;color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem}
+.plain{margin:.4rem 0 0;padding-left:1.2rem}.plain li{margin-bottom:.35rem}
+@media (max-width:52rem){.proj li{grid-template-columns:1fr;gap:.35rem}.two{grid-template-columns:1fr;gap:1.5rem}}
